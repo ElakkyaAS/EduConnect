@@ -1,1 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Teacher Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>EduConnect - Teacher Portal</h2>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+        <h1>Teacher Dashboard</h1>
+        <p>Welcome, Teacher!</p>
+
+        <section>
+            <h2>Post Announcement</h2>
+
+            <form id="announcementForm">
+                <input type="text" id="announcementTitle"
+                    placeholder="Announcement Title" required>
+
+                <textarea id="announcementDescription"
+                    placeholder="Announcement Details" required></textarea>
+
+                <select id="announcementCategory">
+                    <option value="general">General</option>
+                    <option value="exam">Exam</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+
+                <button type="submit">Publish Announcement</button>
+                <p id="announcementStatus"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>Create Assignment</h2>
+
+            <form id="assignmentForm">
+                <input type="text" id="assignmentTitle"
+                    placeholder="Assignment Title" required>
+
+                <input type="text" id="subject"
+                    placeholder="Subject" required>
+
+                <textarea id="assignmentDescription"
+                    placeholder="Assignment Instructions" required></textarea>
+
+                <label for="deadline">Deadline:</label>
+                <input type="datetime-local" id="deadline" required>
+
+                <button type="submit">Create Assignment</button>
+                <p id="assignmentStatus"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>Published Announcements</h2>
+            <div id="announcementsList">No announcements yet.</div>
+        </section>
+
+        <section>
+            <h2>Created Assignments</h2>
+            <div id="assignmentsList">No assignments yet.</div>
+        </section>
+    </main>
+
+    <script type="module" src="js/teacher.js"></script>
+</body>
+</html>
 
