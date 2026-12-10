@@ -1,1 +1,202 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - EduConnect</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <h2>EduConnect</h2>
+
+        <div>
+            <span id="studentName">Student</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Dashboard -->
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="hero">
+
+            <h1>Welcome to Your Dashboard!</h1>
+
+            <p>
+                Stay connected with your teachers
+                and never miss an academic update.
+            </p>
+
+        </section>
+
+
+        <!-- Dashboard Statistics -->
+        <section class="features">
+
+            <div class="card">
+
+                <h2 id="noticeCount">0</h2>
+
+                <p>Total Announcements</p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2 id="assignmentCount">0</h2>
+
+                <p>Total Assignments</p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2 id="submissionCount">0</h2>
+
+                <p>My Submissions</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Announcements Section -->
+        <section class="dashboard-section">
+
+            <h2>📢 Latest Announcements</h2>
+
+            <p>
+                Important notices and updates from your teachers.
+            </p>
+
+            <div id="announcementsList">
+
+                Loading announcements...
+
+            </div>
+
+        </section>
+
+
+        <!-- Assignments Section -->
+        <section class="dashboard-section">
+
+            <h2>📚 My Assignments</h2>
+
+            <p>
+                View your assignments and their deadlines.
+            </p>
+
+            <div id="assignmentsList">
+
+                Loading assignments...
+
+            </div>
+
+        </section>
+
+
+        <!-- Assignment Submission Section -->
+        <section class="dashboard-section">
+
+            <h2>📝 Submit Your Assignment</h2>
+
+            <p>
+                Select an assignment and submit your work.
+            </p>
+
+            <form id="submissionForm">
+
+                <label for="assignmentId">
+                    Select Assignment
+                </label>
+
+                <select id="assignmentId" required>
+
+                    <option value="">
+                        Choose Assignment
+                    </option>
+
+                </select>
+
+
+                <label for="submissionUrl">
+                    Paste Your Submission Link
+                </label>
+
+                <input
+                    type="url"
+                    id="submissionUrl"
+                    placeholder="Enter Google Drive or document link"
+                    required
+                >
+
+
+                <button type="submit">
+                    Submit Assignment
+                </button>
+
+
+                <p id="submissionMessage"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Study Materials Section -->
+        <section class="dashboard-section">
+
+            <h2>📖 Study Materials</h2>
+
+            <p>
+                Access notes, PDFs and learning resources
+                shared by your teachers.
+            </p>
+
+            <div id="materialsList">
+
+                Loading study materials...
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 EduConnect |
+            Teacher-Student Communication Portal
+        </p>
+
+    </footer>
+
+
+    <!-- Connect JavaScript -->
+    <script type="module" src="js/student.js"></script>
+
+</body>
+
+</html>
+
