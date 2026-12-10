@@ -102,3 +102,169 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
     alert("Logout clicked!");
 });
 
+import {
+    createAnnouncement,
+    createAssignment,
+    getAnnouncements,
+    getAssignments,
+    getUserRole,
+    logoutUser
+} from "./api.js";
+
+// Check teacher access
+async function checkTeacher() {
+    try {
+        const profile = await getUserRole();
+
+        if (profile.role !== "teacher" || !profile.approved) {
+            alert("You are not authorized to access this page.");
+            window.location.href = "login.html";
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        alert("Please log in first.");
+        window.location.href = "login.html";
+        return false;
+    }
+}
+
+// Load dashboard data
+async function loadDashboard() {
+    try {
+        const announcements = await getAnnouncements();
+        const assignments = await getAssignments();
+
+        document.getElementById("announcementCount").textContent =
+            announcements.length;
+
+        document.getElementById("assignmentCount").textContent =
+            assignments.length;
+
+        const announcementsList =
+            document.getElementById("announcementsList");
+
+        announcementsList.innerHTML = "";
+
+        if (announcements.length === 0) {
+            announcementsList.innerHTML = "<p>No announcements yet.</p>";
+        } else {
+            announcements.forEach(item => {
+                announcementsList.innerHTML += `
+                    <div class="dashboard-item">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <small>Category: ${item.category}</small>
+                    </div>
+                `;
+            });
+        }
+
+        const assignmentsList =
+            document.getElementById("assignmentsList");
+
+        assignmentsList.innerHTML = "";
+
+        if (assignments.length === 0) {
+            assignmentsList.innerHTML = "<p>No assignments yet.</p>";
+        } else {
+            assignments.forEach(item => {
+                assignmentsList.innerHTML += `
+                    <div class="dashboard-item">
+                        <h3>${item.title}</h3>
+                        <p>Subject: ${item.subject}</p>
+                        <p>${item.description}</p>
+                        <small>Deadline: ${item.deadline || "Not specified"}</small>
+                    </div>
+                `;
+            });
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to load dashboard: " + error.message);
+    }
+}
+
+// Publish announcement
+document.getElementById("announcementForm")
+    .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const title =
+            document.getElementById("announcementTitle").value;
+
+        const description =
+            document.getElementById("announcementDescription").value;
+
+        const category =
+            document.getElementById("announcementCategory").value;
+
+        try {
+            await createAnnouncement(title, description, category);
+
+            alert("Announcement published successfully!");
+
+            document.getElementById("announcementForm").reset();
+
+            loadDashboard();
+
+        } catch (error) {
+            alert("Error publishing announcement: " + error.message);
+        }
+    });
+
+// Create assignment
+document.getElementById("assignmentForm")
+    .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const title =
+            document.getElementById("assignmentTitle").value;
+
+        const subject =
+            document.getElementById("assignmentSubject").value;
+
+        const description =
+            document.getElementById("assignmentDescription").value;
+
+        const deadline =
+            document.getElementById("assignmentDeadline").value;
+
+        try {
+            await createAssignment(title, subject, description, deadline);
+
+            alert("Assignment created successfully!");
+
+            document.getElementById("assignmentForm").reset();
+
+            loadDashboard();
+
+        } catch (error) {
+            alert("Error creating assignment: " + error.message);
+        }
+    });
+
+// Logout
+document.getElementById("logoutBtn")
+    .addEventListener("click", async () => {
+
+        try {
+            await logoutUser();
+            window.location.href = "login.html";
+
+        } catch (error) {
+            alert("Logout failed: " + error.message);
+        }
+    });
+
+// Start dashboard
+const authorized = await checkTeacher();
+
+if (authorized) {
+    loadDashboard();
+}

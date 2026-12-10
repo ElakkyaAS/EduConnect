@@ -1,20 +1,19 @@
 
 import {
-    getCurrentUser,
+    getUserRole,
     getAnnouncements,
     getAssignments,
     submitAssignment,
-    getMySubmissions,
-    getMaterials,
     logoutUser
 } from "./api.js";
 
 // 1. Check student login
 async function initializeDashboard() {
     try {
-        const user = await getCurrentUser();
+        const user = await getUserRole();
 
-        if (!user || user.role !== "student") {
+        if (user.role !== "student" || !user.approved) {
+            alert("You are not authorized to access this page.");
             window.location.href = "login.html";
             return;
         }
@@ -25,30 +24,29 @@ async function initializeDashboard() {
         await loadDashboard();
 
     } catch (error) {
-        console.error(error);
-        alert("Unable to load dashboard. Please login again.");
+        console.error("Dashboard error:", error);
+        alert("Unable to load dashboard: " + error.message);
     }
 }
 
-// 2. Load all dashboard information
+// 2. Load dashboard information
 async function loadDashboard() {
     await loadAnnouncements();
     await loadAssignments();
-    await loadSubmissions();
-    await loadMaterials();
 }
 
 // 3. Display announcements
 async function loadAnnouncements() {
     const container = document.getElementById("announcementsList");
+    const counter = document.getElementById("noticeCount");
 
     try {
         const announcements = await getAnnouncements();
 
         container.replaceChildren();
 
-        document.getElementById("noticeCount").textContent =
-            announcements.length;
+        // Update announcement count
+        counter.textContent = announcements.length;
 
         if (announcements.length === 0) {
             container.textContent = "No announcements available.";
@@ -66,14 +64,15 @@ async function loadAnnouncements() {
             description.textContent = item.description;
 
             const category = document.createElement("p");
-            category.textContent = "Category: " + (item.category || "General");
+            category.textContent =
+                "Category: " + (item.category || "General");
 
             card.append(title, description, category);
             container.appendChild(card);
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("Announcement error:", error);
         container.textContent = "Could not load announcements.";
     }
 }
@@ -82,6 +81,7 @@ async function loadAnnouncements() {
 async function loadAssignments() {
     const container = document.getElementById("assignmentsList");
     const dropdown = document.getElementById("assignmentId");
+    const counter = document.getElementById("assignmentCount");
 
     try {
         const assignments = await getAssignments();
@@ -89,13 +89,12 @@ async function loadAssignments() {
         container.replaceChildren();
         dropdown.replaceChildren();
 
+        counter.textContent = assignments.length;
+
         const placeholder = document.createElement("option");
         placeholder.value = "";
         placeholder.textContent = "Choose Assignment";
         dropdown.appendChild(placeholder);
-
-        document.getElementById("assignmentCount").textContent =
-            assignments.length;
 
         if (assignments.length === 0) {
             container.textContent = "No assignments available.";
@@ -110,19 +109,22 @@ async function loadAssignments() {
             title.textContent = item.title;
 
             const subject = document.createElement("p");
-            subject.textContent = "Subject: " + (item.subject || "General");
+            subject.textContent =
+                "Subject: " + (item.subject || "General");
 
             const description = document.createElement("p");
             description.textContent = item.description || "";
 
             const deadline = document.createElement("p");
             deadline.textContent = item.deadline
-                ? "Deadline: " + new Date(item.deadline).toLocaleString()
+                ? "Deadline: " +
+                  new Date(item.deadline).toLocaleString()
                 : "No deadline";
 
             card.append(title, subject, description, deadline);
             container.appendChild(card);
 
+            // Add assignment to submission dropdown
             const option = document.createElement("option");
             option.value = item.id;
             option.textContent = item.title;
@@ -131,48 +133,68 @@ async function loadAssignments() {
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("Assignment error:", error);
         container.textContent = "Could not load assignments.";
     }
 }
 
-// 5. Display submission count
-async function loadSubmissions() {
-    try {
-        const submissions = await getMySubmissions();
-
-        document.getElementById("submissionCount").textContent =
-            submissions.length;
-
-    } catch (error) {
-        console.error(error);
-    }
-}
-
-// 6. Submit assignment
+// 5. Submit assignment
 document.getElementById("submissionForm")
-.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    .addEventListener("submit", async (event) => {
 
-    const assignmentId =
-        document.getElementById("assignmentId").value;
+        event.preventDefault();
 
-    const url =
-        document.getElementById("submissionUrl").value.trim();
+        const assignmentId =
+            document.getElementById("assignmentId").value;
 
-    const message =
-        document.getElementById("submissionMessage");
+        const url =
+            document.getElementById("submissionUrl").value.trim();
 
-    if (!assignmentId || !url) {
-        message.textContent = "Please complete all fields.";
-        return;
-    }
+        const message =
+            document.getElementById("submissionMessage");
 
-    try {
-        const parsedUrl = new URL(url);
-
-        if (!["https:", "http:"].includes(parsedUrl.protocol)) {
-            throw new Error("Invalid submission link.");
+        if (!assignmentId || !url) {
+            message.textContent = "Please complete all fields.";
+            return;
         }
 
-        message.textContent = "Submitting
+        try {
+            const parsedUrl = new URL(url);
+
+            if (!["https:", "http:"].includes(parsedUrl.protocol)) {
+                throw new Error("Invalid submission link.");
+            }
+
+            message.textContent = "Submitting...";
+
+            await submitAssignment(assignmentId, url);
+
+            message.textContent =
+                "Assignment submitted successfully!";
+
+            document.getElementById("submissionForm").reset();
+
+        } catch (error) {
+            console.error("Submission error:", error);
+
+            message.textContent =
+                "Submission failed: " + error.message;
+        }
+    });
+
+// 6. Logout
+document.getElementById("logoutBtn")
+    .addEventListener("click", async () => {
+
+        try {
+            await logoutUser();
+
+            window.location.href = "login.html";
+
+        } catch (error) {
+            alert("Logout failed: " + error.message);
+        }
+    });
+
+// 7. Start student dashboard
+initializeDashboard();

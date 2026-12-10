@@ -74,3 +74,129 @@
 </body>
 </html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | EduConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>EduConnect</h2>
+        <button id="logoutBtn">Logout</button>
+    </nav>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <h1>Welcome, Teacher!</h1>
+            <p>Manage announcements and assignments for your students.</p>
+        </section>
+
+        <section class="dashboard-stats">
+            <div>
+                <h2 id="announcementCount">0</h2>
+                <p>Total Announcements</p>
+            </div>
+
+            <div>
+                <h2 id="assignmentCount">0</h2>
+                <p>Total Assignments</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Create Announcement</h2>
+
+            <form id="announcementForm">
+
+                <label for="announcementTitle">Announcement Title</label>
+                <input
+                    type="text"
+                    id="announcementTitle"
+                    placeholder="Enter announcement title"
+                    required
+                >
+
+                <label for="announcementDescription">Description</label>
+                <textarea
+                    id="announcementDescription"
+                    placeholder="Write your announcement"
+                    required
+                ></textarea>
+
+                <label for="announcementCategory">Category</label>
+                <select id="announcementCategory" required>
+                    <option value="">Select category</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Exam">Exam</option>
+                    <option value="Event">Event</option>
+                    <option value="General">General</option>
+                </select>
+
+                <button type="submit">Publish Announcement</button>
+            </form>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Create Assignment</h2>
+
+            <form id="assignmentForm">
+
+                <label for="assignmentTitle">Assignment Title</label>
+                <input
+                    type="text"
+                    id="assignmentTitle"
+                    placeholder="Enter assignment title"
+                    required
+                >
+
+                <label for="assignmentSubject">Subject</label>
+                <input
+                    type="text"
+                    id="assignmentSubject"
+                    placeholder="Enter subject"
+                    required
+                >
+
+                <label for="assignmentDescription">Description</label>
+                <textarea
+                    id="assignmentDescription"
+                    placeholder="Enter assignment instructions"
+                    required
+                ></textarea>
+
+                <label for="assignmentDeadline">Deadline</label>
+                <input
+                    type="datetime-local"
+                    id="assignmentDeadline"
+                >
+
+                <button type="submit">Create Assignment</button>
+            </form>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Published Announcements</h2>
+            <div id="announcementsList">
+                <p>Loading announcements...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Published Assignments</h2>
+            <div id="assignmentsList">
+                <p>Loading assignments...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/teacher.js"></script>
+
+</body>
+</html>
